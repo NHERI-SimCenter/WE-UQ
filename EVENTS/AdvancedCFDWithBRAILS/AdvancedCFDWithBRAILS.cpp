@@ -41,6 +41,7 @@ UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
 
 #include <QGridLayout>
 #include <QLabel>
+#include <QPixmap>
 #include <QLineEdit>
 #include <QTabWidget>
 #include <QGroupBox>
@@ -164,6 +165,14 @@ AdvancedCFDWithBRAILS::initialize()
   // add larger and roi to extent & set layout
   geoExtentLayout->addWidget(largerRegion,0,0);  
   geoExtentLayout->addWidget(roi,1,0);
+
+  // figure showing larger circular region & roi bounding box
+  QLabel *geoExtentFigure = new QLabel();
+  QPixmap geoExtentPixmap(":/Resources/AdvancedCFDWithBRAILS/GeographicExtents.png");
+  geoExtentFigure->setPixmap(geoExtentPixmap.scaledToHeight(300, Qt::SmoothTransformation));
+  geoExtentFigure->setAlignment(Qt::AlignCenter);
+  geoExtentLayout->addWidget(geoExtentFigure,0,1,2,1);
+
   geoExtentLayout->setRowStretch(2,1);
   
   //geoExtentLayout->setColumnStretch(2,1);
@@ -199,7 +208,7 @@ AdvancedCFDWithBRAILS::initialize()
   surfaceLevelLR = new SC_IntLineEdit("surrounding_surface_level", 5);
   surfaceLevelROI = new SC_IntLineEdit("roi_surface_level", 5);
   numCellsBetweenLayers = new SC_IntLineEdit("cells_between_levels",5);
-  kinematicViscosity = new SC_DoubleLineEdit("kinematic_viscosity", 1.0e-05);
+  kinematicViscosity = new SC_DoubleLineEdit("kinematic_viscosity", 1.5e-05);
   
   theCDLayout->addWidget(new QLabel("Bounday Mesh Cell Size (m)"), 0,0);
   theCDLayout->addWidget(new QLabel("Number of Cells Between Layers"), 1,0);
@@ -235,6 +244,14 @@ AdvancedCFDWithBRAILS::initialize()
   extentsLayout->addWidget(outletExtent,1,1);
   extentsLayout->addWidget(topExtent,2,1);
   extentsLayout->addWidget(sideExtent,3,1);
+
+  // figure showing inlet, outlet, side and top extents
+  QLabel *extentsFigure = new QLabel();
+  QPixmap extentsPixmap(":/Resources/AdvancedCFDWithBRAILS/DomainExtents.png");
+  extentsFigure->setPixmap(extentsPixmap.scaledToHeight(300, Qt::SmoothTransformation));
+  extentsFigure->setAlignment(Qt::AlignCenter);
+  extentsLayout->addWidget(extentsFigure,0,2,5,1);
+
   extentsLayout->setRowStretch(4,1);
   extents->setLayout(extentsLayout);
   
@@ -333,7 +350,7 @@ AdvancedCFDWithBRAILS::initialize()
   end_timeLES = new SC_DoubleLineEdit("end_time",100.0);
   initDeltaT_simLES = new SC_DoubleLineEdit("initial_deltaT_sim",0.05);
   maxDeltaT_simLES = new SC_DoubleLineEdit("max_deltaT_sim",0.01);
-  QStringList algorithmOptions; algorithmOptions << "pisoFoam" << "simpleFoam" << "pimpleFoam";
+  QStringList algorithmOptions; algorithmOptions << "pisoFoam" << "pimpleFoam";
   lesAlgorithm = new SC_ComboBox("solver",algorithmOptions);
   QStringList adjustOptions; adjustOptions << "yes" << "no";
   adjustTimeLES = new SC_ComboBox("adjust_time",adjustOptions);  
@@ -569,6 +586,9 @@ AdvancedCFDWithBRAILS::initialize()
 	    }
 	  });
   
+  // apply initial framework state (setCurrentIndex above ran before this connect)
+  emit framework->currentTextChanged(framework->currentText());
+
   boundaryConditionsLayout->addWidget(inletConditions,4,0,1,2);
 
 
@@ -775,7 +795,6 @@ bool AdvancedCFDWithBRAILS::inputFromJSON(QJsonObject &jsonObject)
   Href->inputFromJSON(inlet);
   z0->inputFromJSON(inlet);
   subModel->inputFromJSON(inlet);
-  lesAlgorithm->inputFromJSON(inlet);
   
   // Handle LES-specific inputs
   if (framework->currentText() == "LES") {
@@ -811,7 +830,7 @@ bool AdvancedCFDWithBRAILS::inputFromJSON(QJsonObject &jsonObject)
     deltaT_simRANS->inputFromJSON(controlDict);
     deltaT_writeRANS->inputFromJSON(controlDict);
   } else { // LES or URANS
-       
+    lesAlgorithm->inputFromJSON(controlDict);
     end_timeLES->inputFromJSON(controlDict);
     initDeltaT_simLES->inputFromJSON(controlDict);
     deltaT_writeLES->inputFromJSON(controlDict);

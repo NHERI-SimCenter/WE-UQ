@@ -54,5 +54,7 @@
         <file>Resources/SurroundedBuildingCFD/buildingGeometry.svg</file>
         <file>Resources/SurroundedBuildingCFD/buildingGeometry.png</file>
         <file>Resources/SurroundedBuildingCFD/surroundingBuildingsGeometry.png</file>
+        <file>Resources/AdvancedCFDWithBRAILS/GeographicExtents.png</file>
+        <file>Resources/AdvancedCFDWithBRAILS/DomainExtents.png</file>
     </qresource>
 </RCC>
