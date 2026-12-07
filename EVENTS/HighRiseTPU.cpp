@@ -184,6 +184,8 @@ HighRiseTPU::HighRiseTPU(RandomVariablesContainer *theRandomVariableIW, QWidget 
     connect(theGI,SIGNAL(buildingDimensionsChanged(double,double,double)), this, SLOT(onBuildingDimensionChanged(double,double,double)));
     connect(theGI,SIGNAL(numStoriesOrHeightChanged(int,double)), this, SLOT(onNumFloorsOrHeightChanged(int,double)));
 
+    this->onChangeBD(breadthDepth->currentText());
+
     height=theGI->getHeight();
     double area;
     theGI->getBuildingDimensions(breadth, depth, area);
@@ -203,6 +205,24 @@ void HighRiseTPU::clear(void)
 
 void
 HighRiseTPU::onChangeBD(QString bd) {
+
+    //
+    // limit selections to cases available in TPU database:
+    //   - 1:1 (square) plans only have incidence angles 0 to 50
+    //   - depth:height 1:1 only exists for 1:1 plans
+    //   - alpha 1/6 not available for 2:1 plans
+    //
+
+    if (bd == "1:1") {
+        incidenceAngle->setRange(0, 50); // clamps current value if > 50
+        qobject_cast<QListView *>(depthHeight->view())->setRowHidden(0, false);
+    } else {
+        incidenceAngle->setRange(0, 90);
+        qobject_cast<QListView *>(depthHeight->view())->setRowHidden(0, true);
+        if (depthHeight->currentIndex() == 0)
+            depthHeight->setCurrentIndex(1);
+    }
+
     if ((bd == "1:1") || (bd == "3:1")) {
         qobject_cast<QListView *>(alpha->view())->setRowHidden(0, false);
         qobject_cast<QListView *>(alpha->view())->setRowHidden(1, false);
@@ -220,75 +240,10 @@ HighRiseTPU::outputToJSON(QJsonObject &jsonObject)
     // just need to send the class type here.. type needed in object in case user screws up
 
 
-    QString url("http://www.wind.arch.t-kougei.ac.jp/info_center/windpressure/highrise/Test_Data/T");
     QString bd = breadthDepth->currentText();
-    if (bd == "1:1")
-        url += "11";
-    else if (bd == "2:1")
-        url += "21";
-    else
-        url += "31";
-
     QString dh = depthHeight->currentText();
-    if (dh == "1:1")
-        url += "1";
-    else if (dh == "1:2")
-        url += "2";
-    else if (dh == "1:3")
-        url += "3";
-    else if (dh == "1:4")
-        url += "4";
-    else if (dh == "1:5")
-        url += "5";
-
     QString al = alpha->currentText();
-    if (al == "1/4")
-        url+= "_4_0";
-    else
-        url+="_6_0";
-
     int ang = incidenceAngle->value();
-    if (ang == 0)
-        url += "00";
-    else if (ang == 5)
-        url += "05";
-    else if (ang == 10)
-        url += "10";
-    else if (ang == 15)
-        url += "15";
-    else if (ang == 20)
-        url += "20";
-    else if (ang == 25)
-        url += "25";
-    else if (ang == 30)
-        url += "30";
-    else if (ang == 35)
-        url += "35";
-    else if (ang == 40)
-        url += "40";
-    else if (ang == 45)
-        url += "45";
-    else if (ang == 50)
-        url += "50";
-    else if (ang == 55)
-        url += "55";
-    else if (ang == 60)
-        url += "60";
-    else if (ang == 65)
-        url += "65";
-    else if (ang == 70)
-        url += "70";
-    else if (ang == 75)
-        url += "75";
-    else if (ang == 80)
-        url += "80";
-    else if (ang == 85)
-        url += "85";
-    else if (ang == 90)
-        url += "95";
-
-    url+="_1.mat";
-
 
     jsonObject["EventClassification"]="Wind";
     jsonObject["type"]="HighRiseTPU";
@@ -296,7 +251,6 @@ HighRiseTPU::outputToJSON(QJsonObject &jsonObject)
     jsonObject["depthHeight"]= dh;
     jsonObject["alpha"]= al;
     jsonObject["incidenceAngle"] = ang;
-    jsonObject["url"] = url;
 
     //    jsonObject["windSpeed"]=windSpeed->text().toDouble();
    windSpeed->outputToJSON(jsonObject, QString("windSpeed"));
@@ -414,9 +368,9 @@ HighRiseTPU::inputAppDataFromJSON(QJsonObject &jsonObject) {
      else if (ratioHtoD < 3.5)
          depthHeight->setCurrentIndex(2);
      else if (ratioHtoD < 4.5)
-         depthHeight->setCurrentIndex(4);
+         depthHeight->setCurrentIndex(3);
      else
-         depthHeight->setCurrentIndex(5);
+         depthHeight->setCurrentIndex(4);
  }
  void
  HighRiseTPU::onNumFloorsOrHeightChanged(int numFloor, double h){

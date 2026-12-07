@@ -287,7 +287,7 @@ LowRiseTPU::inputFromJSON(QJsonObject &jsonObject)
       return false;
 
     if (jsonObject.contains("depthBreadth")) {
-      QJsonValue theValue = jsonObject["dethBreadth"];
+      QJsonValue theValue = jsonObject["depthBreadth"];
       QString selection = theValue.toString();
       depthBreadth->setCurrentText(selection);
     } else
