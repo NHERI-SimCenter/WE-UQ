@@ -78,7 +78,7 @@ int main(int argc, char *argv[])
 
     QCoreApplication::setApplicationName("WE-UQ");
     QCoreApplication::setOrganizationName("SimCenter");
-    QCoreApplication::setApplicationVersion("4.5.1");
+    QCoreApplication::setApplicationVersion("4.5.2");
 
     Q_INIT_RESOURCE(images1);
 
