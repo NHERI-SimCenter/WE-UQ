@@ -728,8 +728,6 @@ WorkflowAppWE::inputFromJSON(QJsonObject &jsonObject)
     */
 
     theEventSelection->inputFromJSON(jsonObject);
-
-    theRVs->inputFromJSON(jsonObject);
     theRunWidget->inputFromJSON(jsonObject);
 
     if (jsonObject.contains("EDP")) {
@@ -743,6 +741,11 @@ WorkflowAppWE::inputFromJSON(QJsonObject &jsonObject)
 
     if (theUQ_Selection->inputFromJSON(jsonObject) == false)
        this->errorMessage("WE_UQ: failed to read UQ Method data");
+
+    // RVs after UQ: each RV is created with the UQ engine's current defaults, so loaded
+    // before UQ they get Dakota's distribution list and e.g. a SimCenterUQ
+    // "Truncated exponential" or "Gamma" RV is lost (becomes an empty Constant)
+    theRVs->inputFromJSON(jsonObject);
 
     if (theAnalysisSelection->inputFromJSON(jsonObject) == false)
 
