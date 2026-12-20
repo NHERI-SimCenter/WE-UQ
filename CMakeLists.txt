@@ -128,10 +128,6 @@ simcenter_add_workflow(${PROJECT_NAME})
 include(${CMAKE_CURRENT_LIST_DIR}/WindEvents.cmake)
 simcenter_add_wind_events(${PROJECT_NAME})
 
-# Shark
-include(${CMAKE_CURRENT_LIST_DIR}/../QS3hark/QS3hark.cmake)
-simcenter_add_shark(${PROJECT_NAME})
-
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
     Qt6::Core Qt6::Widgets Qt6::Gui Qt6::Charts Qt6::Concurrent

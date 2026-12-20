@@ -1,7 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-QT=/Users/fmckenna/Qt/6.10.1/macos
+# Qt to build VTK's Qt modules against (set QT to override, e.g. in CI)
+QT="${QT:-${HOME}/Qt/6.10.1/macos}"
 PREFIX=$(pwd)/DEPS
 ARCH=""
 

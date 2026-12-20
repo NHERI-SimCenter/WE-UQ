@@ -4,7 +4,8 @@ setlocal enabledelayedexpansion
 :: Usage: makeWinDeps.bat
 :: Builds VTK 9.6.2 against Qt6 and installs into DEPS\
 
-set "QT=C:\Qt6\6.10.2\msvc2022_64"
+:: Qt to build VTK's Qt modules against (set QT to override, e.g. in CI)
+if not defined QT set "QT=C:\Qt6\6.10.2\msvc2022_64"
 set "PREFIX=%CD%\DEPS"
 
 :: ---- Clone VTK if not present ----

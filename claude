@@ -1,0 +1,17 @@
+
+we are putting out a new release of WE-UQ in which we have created a tool to create the input file needed for
+/Users/fmckenna/NHERI/SimCenterBackendApplications/modules/createEVENT/advancedCFDWithBRAILS/community_wind_simulation.py
+
+a python env to run the scrtipt can be found here
+~/python_env/python3.12-we
+
+the original description for creating and using the input file is here:
+https://nheri-simcenter.github.io/WE-UQ-Documentation/common/user_manual/examples/desktop/advancedCFD/README.html
+
+the Qt code that creates the interfgace is here:
+/Users/fmckenna/NHERI/WE-UQ/EVENTS/AdvancedCFDWithBRAILS/AdvancedCFDWithBRAILS
+
+I need documentation for this new tools feature in WE-UQ, a new section is needed to following file
+/Users/fmckenna/NHERI/SimCenterDocumentation/docs/common/user_manual/usage/desktop/wind
+
+
