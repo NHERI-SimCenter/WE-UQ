@@ -97,7 +97,7 @@ UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
 #include <GoogleAnalytics.h>
 #include <EmptyDomainCFD/EmptyDomainCFD.h>
 #include <IsolatedBuildingCFD/IsolatedBuildingCFD.h>
-#include <AdvancedCFDWithBRAILS/AdvancedCFDWithBrails.h>
+#include <AdvancedCFDWithBRAILS/AdvancedCFDWithBRAILS.h>
 #include <Utils/FileOperations.h>
 #include <Stampede3Machine.h>
 
