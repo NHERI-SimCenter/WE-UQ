@@ -334,7 +334,7 @@ HighRiseTPU::inputAppDataFromJSON(QJsonObject &jsonObject) {
  HighRiseTPU::copyFiles(QString &destDir) {
 
      QString name1; name1 = SimCenterPreferences::getInstance()->getAppDir() + QDir::separator()
-             + QString("applications") + QDir::separator() + QString("createEvent") + QDir::separator()
+             + QString("applications") + QDir::separator() + QString("createEVENT") + QDir::separator()
              + QString("HighRiseTPU") + QDir::separator() + QString("HighRiseTPU.py");
 
      bool result = this->copyFile(name1, destDir);

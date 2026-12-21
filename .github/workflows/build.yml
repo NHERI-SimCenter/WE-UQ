@@ -419,6 +419,15 @@ jobs:
           done 3<<< "$LIST"
           [ -z "$failed" ] || { echo "Failed:$failed"; exit 1; }
 
+      # keep logs, run.json, templatedir and one sample (workdir.1) per example:
+      # all workdirs made the artifacts several GB
+      - name: Trim example run directories
+        if: matrix.examples && always()
+        run: |
+          [ -d "$RUNNER_TEMP/runs" ] || exit 0
+          find "$RUNNER_TEMP/runs" -type d -name 'workdir.*' ! -name workdir.1 -prune -exec rm -rf {} +
+          du -sh "$RUNNER_TEMP/runs"/* || true
+
       - name: Upload example run directories
         if: matrix.examples && always()
         uses: actions/upload-artifact@v4
