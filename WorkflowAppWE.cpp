@@ -153,6 +153,7 @@ WorkflowAppWE::WorkflowAppWE(RemoteService *theService, QWidget *parent)
     });
     connect(localApp,SIGNAL(processResults(QString&)), this, SLOT(processResults(QString&)));
     connect(localApp,SIGNAL(runComplete()), this, SLOT(runComplete()));
+    connect(localApp, SIGNAL(runComplete()), this, SIGNAL(sendLocalRunComplete())); // CLI waits on this
     connect(localApp,SIGNAL(sendErrorMessage(QString)),
 	    this,SLOT(errorMessage(QString)));
     connect(localApp,SIGNAL(sendStatusMessage(QString)),
@@ -490,8 +491,10 @@ WorkflowAppWE::outputToJSON(QJsonObject &jsonObjectTop) {
     if (result == false)
         return result;
 
-    // sy - to save results
-    result = theResults->outputToJSON(jsonObjectTop);
+    // sy - to save results (in their own object, as quoFEM; CI compares uqResults)
+    QJsonObject uqResObj;
+    result = theResults->outputToJSON(uqResObj);
+    jsonObjectTop["uqResults"]=uqResObj;
     if (result == false)
         return result;
 
@@ -748,12 +751,37 @@ WorkflowAppWE::inputFromJSON(QJsonObject &jsonObject)
     theRVs->inputFromJSON(jsonObject);
 
     if (theAnalysisSelection->inputFromJSON(jsonObject) == false)
-
-    if (theSIM->inputFromJSON(jsonObject) == false)
         this->errorMessage("WE_UQ: failed to read FEM Method data");
 
     if (theSIM->inputFromJSON(jsonObject) == false)
         this->errorMessage("WE_UQ: failed to read SIM Method data");
+
+    // results widget of the UQ option just loaded
+    auto* theNewResults = theUQ_Selection->getResults();
+
+    // results now saved in uqResults; older files have them at top level
+    if (theNewResults != NULL) {
+      if (jsonObject.value("uqResults").isObject()) {
+        QJsonObject uqRes = jsonObject.value("uqResults").toObject();
+        if (theNewResults->inputFromJSON(uqRes) == false)
+          this->errorMessage("WE_UQ: failed to read RES data");
+      } else if (jsonObject.contains("resultType")) {
+        if (theNewResults->inputFromJSON(jsonObject) == false)
+          this->errorMessage("WE_UQ: failed to read RES data");
+      }
+    }
+
+    //
+    // swap in the new results widget, as done in processResults (setResultWidget would
+    // nest it inside the old one, which clear() and outputToJSON() then never reach)
+    //
+
+    if (theNewResults != NULL && theNewResults != theResults) {
+      QWidget *oldResults = theComponentSelection->swapComponent(QString("RES"), theNewResults);
+      if (oldResults != NULL && oldResults != theNewResults)
+        delete oldResults;
+      theResults = theNewResults;
+    }
 
     this->statusMessage("Done Loading File");
     return true;
@@ -917,6 +945,7 @@ WorkflowAppWE::setUpForApplicationRun(QString &workingDir, QString &subDir) {
     if (!workDir.exists()) {
       QString msg("WE-UQ::setUpForApplicationRun: The Working Dir Does not Exist: "); msg += workingDir;
       this->fatalMessage(msg);
+      emit sendLocalRunComplete(); // run never starts; CLI waits on this
       return; 
     }
     
@@ -930,6 +959,7 @@ WorkflowAppWE::setUpForApplicationRun(QString &workingDir, QString &subDir) {
 	QString msg("The Program stopped, it was about to recursivily remove: ");
 	msg += tmpDirectory;
 	fatalMessage(msg);
+	emit sendLocalRunComplete(); // run never starts; CLI waits on this
 	return;	
       }
     
@@ -960,6 +990,7 @@ WorkflowAppWE::setUpForApplicationRun(QString &workingDir, QString &subDir) {
     QFile file(inputFile);
     if (!file.open(QFile::WriteOnly | QFile::Text)) {
         //errorMessage();
+        emit sendLocalRunComplete(); // run never starts; CLI waits on this
         return;
     }
     QJsonObject json;
@@ -997,8 +1028,10 @@ WorkflowAppWE::setUpForApplicationRun(QString &workingDir, QString &subDir) {
     }
     else
     {
-        if (!canRunLocally())
+        if (!canRunLocally()) {
+            emit sendLocalRunComplete(); // run never starts; CLI waits on this
             return;
+        }
     }
 
     if(hasCFDEvent)

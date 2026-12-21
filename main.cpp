@@ -20,6 +20,7 @@
 
 #include <TapisV3.h>
 #include <WorkflowAppWE.h>
+#include <WorkflowCLI.h>
 #include <SimCenterPreferences.h>
 #include <stdlib.h>
 #include <Utils/FileOperations.h>
@@ -163,6 +164,17 @@ int main(int argc, char *argv[])
 
     //    QString messageBoardURL("https://simcenter-messageboard.designsafe-ci.org/smf/index.php?board=5.0");
     QString messageBoardURL("https://github.com/orgs/NHERI-SimCenter/discussions/categories/we-uq");      w.setFeedbackURL(messageBoardURL);
+
+    //
+    // command line: run an input file without the GUI (e.g. CI: WE_UQ -t <sec> -o run.json input.json)
+    //
+
+    if (argc > 1) {
+      logToFile = true;
+      WorkflowCLI cli(&w, theInputApp);
+      // exit code: 0 results produced, nonzero failure (see WorkflowCLI)
+      return cli.parseAndRun(argc, argv);
+    }
 
     //
     // move remote interface to a thread
