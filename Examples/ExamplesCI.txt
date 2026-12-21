@@ -1,0 +1,27 @@
+# examples run by CI (.github/workflows/build.yml); results compared with <example>/out/runSave.json
+# one per line:  <example> [compareUQResults.py options]  # why
+# commented-out lines are examples not run in CI, with the reason
+#
+# Example         Title in Manual                                                    Time (sec) / why not in CI
+#
+weuq-0000        # Low Rise TPU sampling (not in Examples.json)                                        7
+weuq-0001        # E1: 9 Story Building Sampling                                                      55
+weuq-0002        # E2: 9 Story Building Sampling with User Defined Output                             57
+# weuq-0003      #     Reliability Analysis                                     unfinished: README only, not in Examples.json
+# weuq-0004      #     50-Story Frame - Stochastic Loading                      unfinished: no input.json, not in Examples.json
+# weuq-0005      #     50 Story Building - Basic CFD Loading                    unfinished: empty input.json, not in Examples.json; CFD
+# weuq-0006      #     50 Story Building - Expert CFD loading                   unfinished: README only, not in Examples.json; CFD
+weuq-0007        # E3: 3 Story Sensitivity Analysis                                                   67
+# weuq-0008      #     30-Story Frame - Sensitivity                             DEDM_HRP event, website appears to be down
+# weuq-0009      #     Basic CFD (no README)                                    CFD: needs OpenFOAM, runs remotely at DesignSafe
+# weuq-0010      #     Expert CFD (no README)                                   CFD: needs OpenFOAM, runs remotely at DesignSafe
+# weuq-0011      #     Digital Wind Tunnel I: Empty Domain Simulation           src/input.json is a copy of weuq-0001; CFD example
+weuq-0012        # E4: Wind-tunnel Informed Stochastic Wind Force generator                           66
+# weuq-0013      # E5: Wind Load Evaluation on a Generic Isolated Building Using CFD          CFD: runs remotely at DesignSafe
+# weuq-0014      # E6: Wind Load Evaluation on a Complex Shape Isolated Building Using CFD    CFD: runs remotely at DesignSafe
+# weuq-0015      # E7: Calibrating ABL Flow using Empty Domain CFD Simulation       CFD; src has only target_wind_profiles.csv
+# weuq-0016      # E8: Wind-tunnel Informed Stochastic Wind Pressure Generator -                    ~420 sec;
+weuq-0016-small  # E8  (weuq-0016) with fewer taps, CI only (shares weuq-0016/src/CpSimCenter.mat)   115
+# weuq-0017      # E9: Wind Load Evaluation on a Building with Surroundings Using CFD         CFD: runs remotely at DesignSafe
+weuq-0018        #     9 Story Building GP surrogate, SimCenter-UQ (not in Examples.json)              37
+# weuq-0019      # E10: Wind Load Evaluation on Components and Clading using CFD              CFD: runs remotely at DesignSafe

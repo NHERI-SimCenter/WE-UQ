@@ -458,48 +458,42 @@
             "variableClass": "Uncertain"
         },
         {
-            "distribution": "Gamma",
-            "inputType": "Parameters",
-            "k": 50,
-            "lambda": 0.9,
+            "distribution": "Lognormal",
+            "inputType": "Moments",
+            "mean": 55.6,
             "name": "Fy3",
             "refCount": 0,
+            "stdDev": 7.9,
             "value": "RV.Fy3",
             "variableClass": "Uncertain"
         },
         {
-            "distribution": "Chisquare",
-            "inputType": "Parameters",
-            "k": 100,
+            "distribution": "Lognormal",
+            "inputType": "Moments",
+            "mean": 100,
             "name": "Fyb",
             "refCount": 0,
+            "stdDev": 14.1,
             "value": "RV.Fyb",
             "variableClass": "Uncertain"
         },
         {
-            "distribution": "Exponential",
-            "inputType": "Parameters",
-            "lambda": 100,
+            "distribution": "Lognormal",
+            "inputType": "Moments",
+            "mean": 0.01,
             "name": "b1",
             "refCount": 0,
+            "stdDev": 0.01,
             "value": "RV.b1",
             "variableClass": "Uncertain"
         },
         {
-            "Values": [
-                0.005,
-                0.01,
-                0.015
-            ],
-            "Weights": [
-                0.25,
-                0.5,
-                0.25
-            ],
-            "distribution": "Discrete",
+            "distribution": "Uniform",
             "inputType": "Parameters",
+            "lowerbound": 0.005,
             "name": "b2",
             "refCount": 0,
+            "upperbound": 0.015,
             "value": "RV.b2",
             "variableClass": "Uncertain"
         },

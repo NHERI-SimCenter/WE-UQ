@@ -58,7 +58,7 @@
             "dragCoefficient": 1.3,
             "exposureCategory": "B",
             "gustSpeed": "RV.gustWS",
-            "seed": "None",
+            "seed": 500,
             "type": "StochasticWindWittigSinha"
         }
     ],
