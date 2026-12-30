@@ -2,4 +2,6 @@
 # (.github/workflows/examples.yml there runs them without the interface).
 # one per line:  <example>  # why
 
+weuq-0000        # LowRiseTPU event: needs LowRiseTPU.py, which the interface copies to the run directory
+weuq-0007        # same as weuq-0000
 weuq-0016-small  # no out/uq_results.json yet
