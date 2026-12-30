@@ -38,7 +38,7 @@
             "dragCoefficient": 1.3,
             "exposureCategory": "B",
             "gustSpeed": "RV.gustWS",
-            "seed": "None",
+            "seed": 500,
             "type": "StochasticWindWittigSinha"
         }
     ],
@@ -76,7 +76,7 @@
         "secondMode": 6,
         "solver": "Umfpack"
     },
-    "StructuralInformation": {
+    "Modeling": {
         "Bx": 0.1,
         "By": 0.1,
         "Fyx": 1000000,
@@ -196,7 +196,7 @@
         "type": "MDOF_BuildingModel",
         "weight": 144
     },
-    "UQ_Method": {
+    "UQ": {
         "samplingMethodData": {
             "method": "LHS",
             "samples": 500,

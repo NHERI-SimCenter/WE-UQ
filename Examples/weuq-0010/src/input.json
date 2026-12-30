@@ -138,7 +138,7 @@
         "secondMode": 20,
         "solver": "Umfpack"
     },
-    "StructuralInformation": {
+    "Modeling": {
         "Bx": 0.1,
         "By": 0.1,
         "Fyx": 10000000000,
@@ -709,7 +709,7 @@
         "type": "MDOF_BuildingModel",
         "weight": "RV.w"
     },
-    "UQ_Method": {
+    "UQ": {
         "samplingMethodData": {
             "method": "LHS",
             "samples": 512,

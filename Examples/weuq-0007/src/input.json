@@ -89,7 +89,7 @@
         "secondMode": 6,
         "solver": "Umfpack"
     },
-    "StructuralInformation": {
+    "Modeling": {
         "centroidNodes": [
             1,
             2,
@@ -116,7 +116,7 @@
         ],
         "type": "OpenSeesInput"
     },
-    "UQ_Method": {
+    "UQ": {
         "samplingMethodData": {
             "method": "LHS",
             "samples": 100,
